@@ -18,15 +18,14 @@ import { Stage } from "@/components/stage/Stage";
 import { BokehStrand, RUNS } from "@/components/Bulbs";
 import { Odometer } from "@/components/Odometer";
 import { Sample } from "@/components/ui/Sample";
-import { Words } from "@/components/ui/Reveal";
-import { scrollToId } from "@/components/Booking";
+import { scrollToId, useBooking } from "@/components/Booking";
 import { site } from "@/lib/site";
 import { CLOSE_AT, FEATURED, LANDING_END, STOPS, SUNSET, clockAt, focusAt, type Stop } from "@/lib/day";
 import { cameraTransform } from "@/lib/camera";
 import { useMasks } from "@/lib/masks";
 import { useLightFromClock, useLightPreset } from "@/lib/useLight";
 import { useReduce } from "@/lib/useReduce";
-import { DAY_NAMES, MONTHS, dayOf, openCount } from "@/lib/availability";
+import { DAY_NAMES, MONTHS, dayOf, money, openCount } from "@/lib/availability";
 
 // On phones the clock sits on the sky, so it follows the sky: ink by day, linen at dusk.
 const TONE_TEXT =
@@ -99,31 +98,62 @@ function SunsetPill({ onDark = false }: { onDark?: boolean }) {
   );
 }
 
+/** The lowest weekend rate on the books (a winter Sunday), for the "from" price. */
+const FROM_PRICE = Math.min(
+  ...(["peak", "shoulder", "winter"] as const).flatMap((k) => Object.values(site.pricing[k])),
+);
+const FROM_LINE = `Weekends from ${money(FROM_PRICE)} for ${site.pricing.includedGuests} guests, with ${site.promise.includes} included.`;
+
+// The landing is plain, server-rendered text that rises with CSS: it is on screen with the
+// first paint, before the photo or any script arrives.
 function Headline() {
   return (
     <div className="relative max-w-[640px]">
-      <div aria-hidden className="absolute -inset-x-16 -inset-y-14 -z-10 rounded-[50%] bg-[radial-gradient(ellipse_at_40%_50%,rgba(243,236,225,0.62),rgba(243,236,225,0)_68%)] blur-2xl" />
-      <p className="eyebrow text-ink/75">
-        {site.kind} · one wedding a day
+      <div aria-hidden className="absolute -inset-x-16 -inset-y-14 -z-10 rounded-[50%] bg-[radial-gradient(ellipse_at_40%_50%,rgba(243,236,225,0.7),rgba(243,236,225,0)_68%)] blur-2xl" />
+      <p className="eyebrow text-ink/80">
+        {site.name} · {site.town}, {site.state}
         <Sample />
       </p>
       <h1 className="display hero-h1 mt-3 leading-[0.92] text-ink sm:mt-4">
-        <Words text="The light stays" />
+        <span className="rise">The light stays</span>
         <br />
-        <Words italic="late" delay={0.22} /> <Words text="here." delay={0.3} />
+        <span className="rise" style={{ "--d": "0.12s" } as React.CSSProperties}>
+          <em>late</em> here.
+        </span>
       </h1>
-      <p className="mt-4 max-w-[400px] text-[15px] font-medium leading-relaxed text-ink/85 sm:mt-5 sm:text-base">
-        {site.town}, {site.state}. From {FIRST_TIME} until the last sparkler, the place is yours.
+      <p className="mt-4 max-w-[440px] text-[15px] font-medium leading-relaxed text-ink/90 sm:mt-5 sm:text-base">
+        {site.promise.line} <span className="font-bold text-ink">{FROM_LINE}</span>
         <Sample />
       </p>
-      <div className="mt-5 sm:mt-6">
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-6">
+        <CheckButton onDark={false} label="Check a date" />
+        <TourLink />
+      </div>
+      <div className="mt-5 hidden sm:block">
         <SunsetPill />
       </div>
     </div>
   );
 }
 
-function CheckButton({ onDark = true, className = "" }: { onDark?: boolean; className?: string }) {
+function TourLink() {
+  const { setTour } = useBooking();
+  return (
+    <a
+      href="#hold"
+      onClick={(e) => {
+        e.preventDefault();
+        setTour(true);
+        scrollToId("hold");
+      }}
+      className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+    >
+      Book an evening tour <span aria-hidden>→</span>
+    </a>
+  );
+}
+
+function CheckButton({ onDark = true, className = "", label = "Check your date" }: { onDark?: boolean; className?: string; label?: string }) {
   return (
     <a
       href="#dates"
@@ -131,9 +161,9 @@ function CheckButton({ onDark = true, className = "" }: { onDark?: boolean; clas
         e.preventDefault();
         scrollToId("dates");
       }}
-      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[14px] font-semibold transition ${onDark ? "bg-linen text-ink hover:bg-white" : "bg-ink text-linen"} ${className}`}
+      className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-[15px] font-bold transition ${onDark ? "bg-linen text-ink hover:bg-white" : "bg-ink text-linen shadow-[0_10px_30px_-12px_rgba(30,35,64,0.7)] hover:bg-ink-2"} ${className}`}
     >
-      Check your date <span aria-hidden>↓</span>
+      {label} <span aria-hidden>↓</span>
     </a>
   );
 }
@@ -443,7 +473,7 @@ function StillHero() {
         <div className="hero-landing absolute left-5 right-5 sm:left-10">
           <div className="max-w-[640px]">
             <p className="eyebrow text-linen/80">
-              {site.kind} · one wedding a day
+              {site.name} · {site.town}, {site.state}
               <Sample />
             </p>
             <h1 className="display hero-h1 mt-3 leading-[0.92] text-linen sm:mt-4">
@@ -452,7 +482,7 @@ function StillHero() {
               <em className="text-amber">late</em> here.
             </h1>
             <p className="mt-4 max-w-[420px] text-[15px] font-medium leading-relaxed text-linen/85 sm:mt-5 sm:text-base">
-              {site.town}, {site.state}. This is {frameTime} on a {FEATURED.month} {FEATURED.weekdayLong}.
+              {site.promise.line} <span className="font-bold text-linen">{FROM_LINE}</span>
             </p>
             <div className="mt-5 sm:mt-6">
               <SunsetPill onDark />

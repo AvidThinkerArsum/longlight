@@ -69,6 +69,12 @@ export const site = {
    */
   fictional: true,
 
+  /** The first screen: the promise under the headline, and what the price includes. */
+  promise: {
+    line: "One wedding a day in a white barn on five acres, from getting ready to the last sparkler.",
+    includes: "tables, linens, bulbs and a day-of coordinator",
+  },
+
   /** The Saturday the hero is set on. */
   featuredDate: "2027-06-19",
   /** The winter date quoted in "The other six days". */

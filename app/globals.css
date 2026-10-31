@@ -196,3 +196,16 @@ input[type="range"].slider::-moz-range-thumb {
   html { scroll-behavior: auto; }
   .sparkle-fizz, .sparkle-flicker, .sway, .glow { animation: none !important; }
 }
+
+/* The hero headline rises with CSS, so it is painted with the first frame, no script needed. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.3em); }
+}
+.rise {
+  display: inline-block;
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+}
