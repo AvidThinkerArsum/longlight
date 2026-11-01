@@ -129,7 +129,7 @@ function Headline() {
         <CheckButton onDark={false} label="Check a date" />
         <TourLink />
       </div>
-      <div className="mt-5 hidden sm:block">
+      <div className="hero-pill mt-5 hidden sm:block">
         <SunsetPill />
       </div>
     </div>
@@ -351,7 +351,7 @@ function ScrollHero() {
         my.set(e.clientY / window.innerHeight - 0.5);
       }}
     >
-      <div ref={frame} data-tone="light" className="group sticky top-0 h-svh w-full overflow-hidden bg-ink">
+      <div ref={frame} data-tone="light" className="hero-placeholder group sticky top-0 h-svh w-full overflow-hidden">
         <motion.div style={{ x, y, scale, originX: 0, originY: 0 }} className="absolute left-0 top-0">
           <Stage light={light} masks={masks} eager />
         </motion.div>
@@ -382,8 +382,9 @@ function ScrollHero() {
         </motion.div>
 
         {/* clock, captions, rail */}
-        {mobile ? (
-          <>
+        {/* phones and desktops each get their own layout, chosen by CSS so the static HTML
+            is already right before any script runs */}
+        <div className="md:hidden">
             <motion.div style={{ opacity: topUi }} className={`absolute left-5 ${site.showConceptBanner ? "top-[92px]" : "top-[70px]"}`}>
               <p className={`eyebrow mb-1 ${TONE_TEXT} opacity-80`}>
                 {FEATURED.weekday}, {FEATURED.month} {FEATURED.day}
@@ -399,9 +400,8 @@ function ScrollHero() {
               </div>
               <div className="mt-4">{rail}</div>
             </motion.div>
-          </>
-        ) : (
-          <motion.div style={{ opacity: ui }} className="hero-bottom absolute inset-x-0 bottom-0 px-10">
+        </div>
+        <motion.div style={{ opacity: ui }} className="hero-bottom absolute inset-x-0 bottom-0 hidden px-10 md:block">
             <div className="flex items-end gap-8">
               <div className="shrink-0 text-linen [text-shadow:0_2px_18px_rgba(8,10,24,0.55)]">
                 <p className="eyebrow mb-1 text-linen/80">
@@ -419,7 +419,6 @@ function ScrollHero() {
             </div>
             <div className="hero-rail [text-shadow:0_1px_8px_rgba(8,10,24,0.8)]">{rail}</div>
           </motion.div>
-        )}
 
         {/* the close */}
         <motion.div

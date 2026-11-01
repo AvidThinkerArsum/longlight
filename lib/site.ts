@@ -84,6 +84,8 @@ export const site = {
     hero: {
       id: "18032329",
       src: pexels("18032329"),
+      /** A small copy that arrives first and sits under the full photo while it loads. */
+      preview: pexels("18032329", 480),
       alt: "The front of a white gambrel barn with two sliding wooden doors, black-framed windows and a cupola, under a summer sky",
       by: "Steven Van Elk",
     },

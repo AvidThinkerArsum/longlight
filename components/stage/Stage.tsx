@@ -80,7 +80,21 @@ export const Stage = memo(function Stage({ light, masks, eager = false }: { ligh
     <div className="relative overflow-hidden" style={{ width: W0, height: H0 }}>
     {/* Everything that blends lives in one isolated group that never animates inside, so the
         browser can keep it as a finished picture; the sparklers fizz on top, outside it. */}
-    <div className="absolute inset-0 isolate overflow-hidden bg-[#1e2340]">
+    <div className={`absolute inset-0 isolate overflow-hidden ${eager ? "hero-placeholder" : "bg-[#1e2340]"}`}>
+      {/* the hero paints a sky-and-lawn gradient, then a 480px copy, then the full photo */}
+      {eager ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={site.photos.hero.preview}
+          alt=""
+          aria-hidden
+          crossOrigin="anonymous"
+          fetchPriority="high"
+          decoding="async"
+          draggable={false}
+          className="absolute inset-0 h-full w-full select-none"
+        />
+      ) : null}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import { site } from "@/lib/site";
 import { clockLabel } from "@/lib/sun";
+import { preconnect, preload } from "react-dom";
 
 const [h0, m0] = site.hours.start.split(":").map(Number);
 const START = clockLabel(h0 * 60 + m0);
@@ -26,6 +27,10 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // The hero photo is the first screen: start fetching it with the HTML, ahead of scripts.
+  preconnect("https://images.pexels.com", { crossOrigin: "anonymous" });
+  preload(site.photos.hero.preview, { as: "image", fetchPriority: "high", crossOrigin: "anonymous" });
+  preload(site.photos.hero.src, { as: "image", fetchPriority: "high", crossOrigin: "anonymous" });
   return (
     <html lang="en" className={`${instrument.variable} ${manrope.variable}`}>
       <body>{children}</body>
