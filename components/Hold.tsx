@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { CoverStage } from "@/components/stage/CoverStage";
 import { Sample } from "@/components/ui/Sample";
-import { Words } from "@/components/ui/Reveal";
+import { Title } from "@/components/ui/Reveal";
 import { useBooking } from "@/components/Booking";
 import { useReferrer } from "@/components/People";
 import { useLightPreset } from "@/lib/useLight";
@@ -132,7 +132,7 @@ export function Hold() {
         <div>
           <p className="eyebrow text-amber">Hold your date</p>
           <h2 id="hold-title" className="display mt-4 text-[3rem] leading-[0.95] sm:text-[4.6rem]">
-            <Words text="Come see it" /> <Words italic="in the evening light." delay={0.2} />
+            <Title text="Come see it" italic="in the evening light." />
           </h2>
           <p className="mt-6 max-w-[440px] text-[16px] leading-relaxed text-linen/80">
             Pick the date, say how many, and we&apos;ll hold it free for seven days while you come for a {TOUR_AT} tour.

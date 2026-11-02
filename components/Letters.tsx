@@ -6,7 +6,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { Sample } from "@/components/ui/Sample";
-import { Rise, Words } from "@/components/ui/Reveal";
+import { Rise, Title } from "@/components/ui/Reveal";
 import { scrollToId, useBooking } from "@/components/Booking";
 import { DAY_NAMES, addDays, alternative, formatDate, lookup, money, ordinal } from "@/lib/availability";
 import { site } from "@/lib/site";
@@ -131,7 +131,7 @@ export function Letters() {
           <div>
             <p className="eyebrow text-rose">The inbox</p>
             <h2 id="letters-title" className="display mt-4 text-[3rem] leading-[0.95] sm:text-[4.6rem]">
-              <Words text="You were going to" /> <Words italic="ask." delay={0.25} />
+              <Title text="You were going to" italic="ask." delay={0.25} />
             </h2>
           </div>
           <Rise>

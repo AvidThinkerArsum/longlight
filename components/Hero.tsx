@@ -115,7 +115,7 @@ function Headline() {
         <Sample />
       </p>
       <h1 className="display hero-h1 mt-3 leading-[0.92] text-ink sm:mt-4">
-        <span className="rise">The light stays</span>
+        <span className="rise">The light stays</span>{" "}
         <br />
         <span className="rise" style={{ "--d": "0.12s" } as React.CSSProperties}>
           <em>late</em> here.
@@ -476,7 +476,7 @@ function StillHero() {
               <Sample />
             </p>
             <h1 className="display hero-h1 mt-3 leading-[0.92] text-linen sm:mt-4">
-              The light stays
+              The light stays{" "}
               <br />
               <em className="text-amber">late</em> here.
             </h1>

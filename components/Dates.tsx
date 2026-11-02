@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CrispStrand } from "@/components/Bulbs";
 import { Sample } from "@/components/ui/Sample";
-import { Rise, Words } from "@/components/ui/Reveal";
+import { Rise, Title } from "@/components/ui/Reveal";
 import { scrollToId, useBooking, type DayFilter } from "@/components/Booking";
 import {
   DAY_NAMES,
@@ -222,7 +222,7 @@ export function Dates() {
               Availability <Sample label="sample data" />
             </p>
             <h2 id="dates-title" className="display mt-4 text-[3rem] leading-[0.95] sm:text-[4.6rem]">
-              <Words text="Is your date" /> <Words italic="still free?" delay={0.2} />
+              <Title text="Is your date" italic="still free?" />
             </h2>
           </div>
           <Rise>

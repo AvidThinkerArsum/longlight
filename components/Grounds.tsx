@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { SitePlan, STOP_AT } from "@/components/SitePlan";
 import { CrispStrand } from "@/components/Bulbs";
 import { Sample } from "@/components/ui/Sample";
-import { Words } from "@/components/ui/Reveal";
+import { Title } from "@/components/ui/Reveal";
 import { scrollToId, useBooking } from "@/components/Booking";
 import { formatDate, lookup } from "@/lib/availability";
 import { site } from "@/lib/site";
@@ -46,7 +46,7 @@ function Panel({ i, width, shown = true }: { i: number; width?: number; shown?: 
           <span className="tabular-nums">0{i + 1}</span> {s.when}
         </div>
       </div>
-      <div aria-hidden={!shown || undefined} className={`grid gap-x-8 gap-y-3 p-4 sm:p-6 lg:grid-cols-[1.1fr_1fr] ${words(shown)}`}>
+      <div className={`grid gap-x-8 gap-y-3 p-4 sm:p-6 lg:grid-cols-[1.1fr_1fr] ${words(shown)}`}>
         <div>
           <h3 className="display text-[1.8rem] leading-none sm:text-[2.3rem]">{s.name}</h3>
           <p className="mt-2 hidden text-[14px] leading-relaxed text-ink/70 sm:block">{s.line}</p>
@@ -185,7 +185,7 @@ export function Grounds() {
         Five acres, five spaces <Sample />
       </p>
       <h2 id="grounds-title" className="display mt-3 text-[2.5rem] leading-[0.95] sm:text-[4rem]">
-        <Words text="Walk the" /> <Words italic="grounds." delay={0.2} />
+        <Title text="Walk the" italic="grounds." />
       </h2>
     </div>
   );

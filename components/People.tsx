@@ -5,7 +5,7 @@
 
 import { useEffect, useState } from "react";
 import { Sample } from "@/components/ui/Sample";
-import { Rise, Words } from "@/components/ui/Reveal";
+import { Rise, Title } from "@/components/ui/Reveal";
 import { site } from "@/lib/site";
 
 // A real venue's page must never put stock strangers under the owners' names.
@@ -37,7 +37,7 @@ export function People() {
       <div className="mx-auto max-w-[1320px] px-5 sm:px-10">
         <p className="eyebrow text-rose">Who you&apos;d be emailing</p>
         <h2 id="people-title" className="display mt-4 max-w-[900px] text-[3rem] leading-[0.95] sm:text-[4.6rem]">
-          <Words text="Book with the people," /> <Words italic="not the listing." delay={0.25} />
+          <Title text="Book with the people," italic="not the listing." delay={0.25} />
         </h2>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
