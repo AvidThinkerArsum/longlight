@@ -12,7 +12,7 @@ import { Sample } from "@/components/ui/Sample";
 import { Title } from "@/components/ui/Reveal";
 import { scrollToId, useBooking } from "@/components/Booking";
 import { formatDate, lookup } from "@/lib/availability";
-import { site } from "@/lib/site";
+import { pexelsSrcSet, site } from "@/lib/site";
 import { clockLabel } from "@/lib/sun";
 
 const SPACES = site.spaces;
@@ -34,14 +34,32 @@ const TOUR_DAYS_LONG = `${site.tour.nights[0]} to ${site.tour.nights[site.tour.n
 /** A panel's words only show once it is the one in front, so a peeking panel never reads half-cut. */
 const words = (shown: boolean) => `transition-opacity duration-300 ${shown ? "opacity-100" : "opacity-0"}`;
 
-function Panel({ i, width, shown = true }: { i: number; width?: number; shown?: boolean }) {
+/** The photo box: about 88% of the panel track (which sits beside the plan on desktops). */
+const PANEL_SIZES = "(min-width: 1024px) 62vw, 92vw";
+
+function Panel({ i, width, shown = true, eager = false }: { i: number; width?: number; shown?: boolean; eager?: boolean }) {
   const s = SPACES[i];
   const photo = site.photos[s.photo];
+  const [loaded, setLoaded] = useState(false);
   return (
     <article style={{ width }} className={`flex h-full shrink-0 flex-col overflow-hidden rounded-[24px] bg-paper ring-1 ring-ink/10 ${width ? "" : "w-full"}`}>
-      <div className="relative min-h-0 flex-1 overflow-hidden">
+      {/* a warm linen-to-sage wash holds the frame until the photo is in, never a blank card */}
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-[linear-gradient(160deg,#ebe2d3_0%,#d9d2c0_55%,#b9bca4_100%)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src={photo.src}
+          srcSet={pexelsSrcSet(photo.id)}
+          sizes={PANEL_SIZES}
+          alt={photo.alt}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          ref={(el) => {
+            // a cached photo can finish before React attaches onLoad
+            if (el?.complete && el.naturalWidth && !loaded) setLoaded(true);
+          }}
+          onLoad={() => setLoaded(true)}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
+        />
         <div className={`absolute left-4 top-4 flex items-center gap-2 rounded-full bg-linen/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-ink backdrop-blur ${words(shown)}`}>
           <span className="tabular-nums">0{i + 1}</span> {s.when}
         </div>
@@ -154,6 +172,20 @@ export function Grounds() {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  // The panels wait off to the side of a clipped track, where the browser's lazy loading
+  // never sees them until they slide in (which is when a card showed up empty). Once the
+  // section is two or three screens away, every panel's photo is fetched.
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return;
+    const check = () => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 2.5) setNear(true);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [near]);
   const narrow = pw < 700;
   // The next space peeks in by a sliver, never enough to be read half-cut.
   const panelW = Math.round(pw * (narrow ? 0.9 : 0.88));
@@ -234,7 +266,7 @@ export function Grounds() {
             <motion.div style={{ x }} className="flex h-full" role="list">
               {SPACES.map((s, i) => (
                 <div key={s.id} role="listitem" className="h-full shrink-0" style={{ marginRight: gap }}>
-                  <Panel i={i} width={panelW} shown={front === i} />
+                  <Panel i={i} width={panelW} shown={front === i} eager={near} />
                 </div>
               ))}
               <div role="listitem" className="h-full shrink-0">

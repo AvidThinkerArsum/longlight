@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import { Sample } from "@/components/ui/Sample";
 import { Rise, Title } from "@/components/ui/Reveal";
-import { site } from "@/lib/site";
+import { pexelsSrcSet, site } from "@/lib/site";
 
 // A real venue's page must never put stock strangers under the owners' names.
 const PLACEHOLDER_PORTRAIT = site.showConceptBanner && !site.fictional;
@@ -53,7 +53,7 @@ export function People() {
                   </div>
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={site.photos.owners.src} alt={site.photos.owners.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[46%_40%]" />
+                  <img src={site.photos.owners.src} srcSet={pexelsSrcSet(site.photos.owners.id)} sizes="(min-width: 1024px) 40vw, 92vw" alt={site.photos.owners.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[46%_40%]" />
                 )}
               </div>
               <figcaption className="mt-4 flex items-baseline justify-between gap-4">

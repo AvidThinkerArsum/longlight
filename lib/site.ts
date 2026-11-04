@@ -5,6 +5,9 @@
 const pexels = (id: string, w = 2400) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
+/** A responsive srcset for a Pexels photo, so phones don't pull the 1600px copy. */
+export const pexelsSrcSet = (id: string, widths = [640, 960, 1280, 1600]) => widths.map((w) => `${pexels(id, w)} ${w}w`).join(", ");
+
 /** "22:30" -> "10:30" (or "10:30 pm"); for copy only. */
 function clock(hhmm: string, meridiem = false) {
   const [h24, m] = hhmm.split(":").map(Number);
