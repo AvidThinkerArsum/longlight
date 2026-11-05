@@ -28,10 +28,41 @@ const TOUR_AT = (() => {
 /** An obviously fake number in the venue's own area code. */
 const PHONE_PLACEHOLDER = `(${site.phone.match(/\d{3}/)?.[0] ?? "555"}) 555-0100`;
 
+type Errors = Partial<Record<"names" | "email" | "phone", string>>;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function validate(f: FormData): Errors {
+  const out: Errors = {};
+  const names = String(f.get("names") || "").trim();
+  const email = String(f.get("email") || "").trim();
+  const phone = String(f.get("phone") || "").trim();
+  if (names.length < 2) out.names = "Tell us who's getting married, so we know who we're writing to.";
+  if (!email) out.email = "We need an email to send the hold to.";
+  else if (!EMAIL.test(email)) out.email = "That email doesn't look complete. Check for a typo?";
+  if (phone && phone.replace(/\D/g, "").length < 10) out.phone = "A phone number needs at least 10 digits, or leave it blank.";
+  return out;
+}
+
+/** "Alex & Sam" -> "Alex & Sam"; "Alex Rivera" -> "Alex". */
+function firstName(names: string) {
+  return /&|\band\b/i.test(names) ? names : names.split(/\s+/)[0];
+}
+
 type Sent = { names: string; email: string; phone: string; date: string; guests: number; tour: boolean; tourDay: string; note: string; referrer: string };
 
 const field = "w-full rounded-xl border border-ink/15 bg-paper px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink/35 focus:border-ink/60 focus:outline-none";
+const bad = "border-[#a3463d] focus:border-[#a3463d]";
 const label = "mb-1.5 block text-[12px] font-bold uppercase tracking-[0.12em] text-ink/55";
+
+function FieldError({ id, msg }: { id: string; msg?: string }) {
+  if (!msg) return null;
+  return (
+    <p id={id} className="mt-1.5 text-[12.5px] font-semibold text-[#a3463d]">
+      {msg}
+    </p>
+  );
+}
 
 export function Hold() {
   const reduce = useReducedMotion();
@@ -44,9 +75,20 @@ export function Hold() {
   const est = entry ? estimate(entry, guests) : null;
   const vagueDate = `${FEATURED.month.toLowerCase()} ${FEATURED.day}`;
 
+  const [errors, setErrors] = useState<Errors>({});
+
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const found = validate(f);
+    setErrors(found);
+    const first = (Object.keys(found) as (keyof Errors)[])[0];
+    if (first) {
+      form.querySelector<HTMLElement>(`#${first}`)?.focus();
+      return;
+    }
+    // Nothing leaves the page: the request is only shown back, below.
     setSent({
       names: String(f.get("names") || "").trim(),
       email: String(f.get("email") || "").trim(),
@@ -69,8 +111,21 @@ export function Hold() {
       className="rounded-[24px] bg-paper p-6 text-ink shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] sm:p-8"
       role="status"
     >
-      <p className="eyebrow text-rose">The request {site.ownersShort} would get</p>
-      <p className="display mt-3 text-[2rem] leading-tight">
+      <p
+        // the thanks mounts after the form's exit animation: focus it then, so a phone
+        // scrolls to it and a screen reader reads it
+        ref={(el) => el?.focus()}
+        tabIndex={-1} className="display text-[2rem] leading-tight outline-none sm:text-[2.4rem]">
+        Thanks, {firstName(sent.names)}. <em className="text-rose">We&apos;ll reply within one business day.</em>
+      </p>
+      <p className="mt-2 text-[14px] leading-relaxed text-ink/70">
+        {entry?.state === "open"
+          ? `Your date is penciled in for seven days from today, no card and no deposit.`
+          : `We'll write back with the nearest open dates and what each would cost.`}
+        {sent.tour ? ` We'll confirm your ${sent.tourDay} tour at ${TOUR_AT} in the same email.` : ""}
+      </p>
+      <p className="eyebrow mt-6 border-t border-ink/10 pt-5 text-rose">The request {site.ownersShort} would get</p>
+      <p className="display mt-2 text-[1.5rem] leading-tight">
         Hold {entry ? DAY_NAMES[entry.day] : formatDate(sent.date, { weekday: "long" })}, {formatDate(sent.date, { month: "long", day: "numeric", year: "numeric" })}
       </p>
       <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px]">
@@ -113,7 +168,7 @@ export function Hold() {
         ) : null}
       </dl>
       <p className="mt-6 rounded-xl bg-ink/[0.05] px-4 py-3 text-[12.5px] leading-relaxed text-ink/65">
-        Nothing was sent: this page is a demo. On the real site this lands in {site.ownersShort}&apos;s inbox, already answered as far as it can be.
+        Nothing was sent anywhere: {site.name} is a demo venue. On a real site this lands in {site.ownersShort}&apos;s inbox, already answered as far as it can be.
       </p>
       <button type="button" onClick={() => setSent(null)} className="mt-4 text-[13px] font-bold text-ink/60 underline decoration-ink/30 underline-offset-4 hover:text-ink">
         Edit the request
@@ -163,6 +218,8 @@ export function Hold() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 onSubmit={submit}
+                noValidate
+                aria-label="Hold your date"
                 className="rounded-[24px] bg-paper p-5 text-ink shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] sm:p-8"
               >
                 <div className="grid gap-4 sm:grid-cols-2">
@@ -170,19 +227,54 @@ export function Hold() {
                     <label htmlFor="names" className={label}>
                       Your names
                     </label>
-                    <input id="names" name="names" autoComplete="name" placeholder="Alex & Sam" className={field} />
+                    <input
+                      id="names"
+                      name="names"
+                      autoComplete="name"
+                      placeholder="Alex & Sam"
+                      required
+                      aria-invalid={!!errors.names}
+                      aria-describedby={errors.names ? "names-error" : undefined}
+                      onChange={() => errors.names && setErrors((x) => ({ ...x, names: undefined }))}
+                      className={`${field} ${errors.names ? bad : ""}`}
+                    />
+                    <FieldError id="names-error" msg={errors.names} />
                   </div>
                   <div>
                     <label htmlFor="email" className={label}>
                       Email
                     </label>
-                    <input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" className={field} />
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      placeholder="you@email.com"
+                      required
+                      aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                      onChange={() => errors.email && setErrors((x) => ({ ...x, email: undefined }))}
+                      className={`${field} ${errors.email ? bad : ""}`}
+                    />
+                    <FieldError id="email-error" msg={errors.email} />
                   </div>
                   <div>
                     <label htmlFor="phone" className={label}>
                       Phone <span className="normal-case tracking-normal text-ink/35">(optional)</span>
                     </label>
-                    <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder={PHONE_PLACEHOLDER} className={field} />
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      autoComplete="tel"
+                      placeholder={PHONE_PLACEHOLDER}
+                      aria-invalid={!!errors.phone}
+                      aria-describedby={errors.phone ? "phone-error" : undefined}
+                      onChange={() => errors.phone && setErrors((x) => ({ ...x, phone: undefined }))}
+                      className={`${field} ${errors.phone ? bad : ""}`}
+                    />
+                    <FieldError id="phone-error" msg={errors.phone} />
                   </div>
                   <div>
                     <label htmlFor="hold-date" className={label}>
@@ -251,7 +343,7 @@ export function Hold() {
                   Hold my date for 7 days <span aria-hidden>→</span>
                 </button>
                 <p className="mt-3 text-center text-[12px] text-ink/50">
-                  Free, no card. {site.ownersShort} reply the same day, from {site.email}.
+                  Free, no card, no deposit. {site.ownersShort} reply within one business day, usually the same afternoon.
                   <Sample />
                 </p>
               </motion.form>
