@@ -119,9 +119,11 @@ export function Hold() {
         Thanks, {firstName(sent.names)}. <em className="text-rose">We&apos;ll reply within one business day.</em>
       </p>
       <p className="mt-2 text-[14px] leading-relaxed text-ink/70">
-        {entry?.state === "open"
-          ? `Your date is penciled in for seven days from today, no card and no deposit.`
-          : `We'll write back with the nearest open dates and what each would cost.`}
+        {!entry
+          ? `We'll write back with weekday offsite pricing for that date and what's free around it.`
+          : entry.state === "open"
+            ? `Your date is penciled in for seven days from today, no card and no deposit.`
+            : `We'll write back with the nearest open dates and what each would cost.`}
         {sent.tour ? ` We'll confirm your ${sent.tourDay} tour at ${TOUR_AT} in the same email.` : ""}
       </p>
       <p className="eyebrow mt-6 border-t border-ink/10 pt-5 text-rose">The request {site.ownersShort} would get</p>

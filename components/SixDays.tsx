@@ -160,8 +160,17 @@ export function SixDays() {
               {site.offsite.line}
               <Sample />
             </p>
-            <a href={`mailto:${site.email}?subject=${encodeURIComponent("A weekday offsite")}`} className="justify-self-start rounded-full border border-linen/40 px-4 py-2 text-[13px] font-bold hover:bg-linen hover:text-ink">
-              Ask about a weekday →
+            <a
+              href="#hold"
+              onClick={(e) => {
+                e.preventDefault();
+                // the Wednesday of the featured week: the hold form prices it as an offsite
+                setDate(addDays(site.featuredDate, -3));
+                scrollToId("hold");
+              }}
+              className="inline-flex min-h-11 items-center justify-self-start rounded-full border border-linen/40 px-5 py-2 text-[13px] font-bold hover:bg-linen hover:text-ink"
+            >
+              Ask about a weekday <span aria-hidden>→</span>
             </a>
           </div>
         </Rise>

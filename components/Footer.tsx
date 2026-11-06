@@ -38,8 +38,9 @@ export function Footer() {
               <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="hover:text-amber">
                 {site.phone}
               </a>
-              <a href={`mailto:${site.email}`} className="hover:text-amber">
-                {site.email}
+              {/* an invented venue: enquiries go to the form on this page, never to an inbox */}
+              <a href="#hold" className="hover:text-amber">
+                Send an enquiry <span aria-hidden>→</span>
               </a>
             </p>
           </div>
