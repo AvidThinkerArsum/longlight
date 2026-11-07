@@ -19,7 +19,7 @@ const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: `${site.name} · A barn for weddings in ${site.town}, ${site.state}`,
-  description: `${site.kind} in ${site.town}, ${site.state}. See which weekends are still free, what your day would cost, and how the light falls from ${START} to the sparklers.`,
+  description: `${site.kind} in ${site.town}, ${site.state}, one wedding a day. See which weekends are still free and what your day would cost, hold a date free for seven days, and watch the light fall from ${START} to the sparklers.`,
 };
 
 export const viewport: Viewport = {

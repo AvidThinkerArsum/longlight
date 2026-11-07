@@ -323,6 +323,13 @@ export const site = {
       body: "The estimate on this page is the number on the contract. No service charge, no admin fee, no cake-cutting fee, no surprise at the final walkthrough.",
     },
   ],
+  /** Beside the hold form: the four things couples ask before they press the button. */
+  reassurances: [
+    { title: "Holding is free.", body: "Seven days, no card, no deposit. If you don't book, it simply lets go." },
+    { title: "The estimate is the contract.", body: "No service charge, admin fee or cake-cutting fee gets added later." },
+    { title: "Rain is already planned for.", body: "The big doors roll open and you marry just inside. No tent to rent." },
+    { title: "A person answers.", body: `${ownersShort} reply within one business day, usually the same afternoon.` },
+  ],
   /** Always shown labelled "Sample review". */
   reviews: [
     { quote: "We changed our date twice and our guest count four times. Every answer came back the same afternoon, from the same person.", who: "A couple married in August" },

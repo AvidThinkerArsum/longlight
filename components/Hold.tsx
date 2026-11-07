@@ -195,6 +195,19 @@ export function Hold() {
             Pick the date, say how many, and we&apos;ll hold it free for seven days while you come for a {TOUR_AT} tour.
             <Sample /> The form already knows what you checked above.
           </p>
+          <ul className="mt-8 grid max-w-[460px] gap-4">
+            {site.reassurances.map((r) => (
+              <li key={r.title} className="grid grid-cols-[22px_1fr] gap-3 text-[14.5px] leading-snug">
+                <svg aria-hidden viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 text-amber" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>
+                  <strong className="font-bold text-linen">{r.title}</strong> <span className="text-linen/70">{r.body}</span>
+                  <Sample />
+                </span>
+              </li>
+            ))}
+          </ul>
 
           {site.showConceptBanner ? (
             <div className="mt-10 max-w-[460px]">
