@@ -326,7 +326,7 @@ export function Hold() {
                             type="button"
                             aria-pressed={tourDay === d}
                             onClick={() => setTourDay(d)}
-                            className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold ${tourDay === d ? "bg-ink text-linen" : "bg-ink/[0.06] text-ink/70"}`}
+                            className={`min-h-11 rounded-full px-4 py-1.5 text-[13px] font-semibold ${tourDay === d ? "bg-ink text-linen" : "bg-ink/[0.06] text-ink/70"}`}
                           >
                             {d}
                           </button>

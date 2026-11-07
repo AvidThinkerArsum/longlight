@@ -72,7 +72,7 @@ export function SixDays() {
                   type="button"
                   aria-pressed={i === k}
                   onClick={() => setK(i)}
-                  className={`flex-1 rounded-full px-3.5 py-2 text-[13px] font-bold transition-colors sm:flex-none ${i === k ? "bg-linen text-ink" : "text-linen/80 hover:text-linen"}`}
+                  className={`min-h-11 flex-1 rounded-full px-3.5 py-2 text-[13px] font-bold transition-colors sm:flex-none ${i === k ? "bg-linen text-ink" : "text-linen/80 hover:text-linen"}`}
                 >
                   {p.short}
                 </button>
@@ -137,7 +137,7 @@ export function SixDays() {
                             if (hit) setDate(hit.date);
                             scrollToId("dates");
                           }}
-                          className="rounded-full bg-ink px-4 py-2 text-[13px] font-bold text-linen"
+                          className="min-h-11 rounded-full bg-ink px-5 py-2 text-[13px] font-bold text-linen"
                         >
                           {p.cta} ↑
                         </button>

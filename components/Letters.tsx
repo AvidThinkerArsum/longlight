@@ -91,8 +91,8 @@ function Card({ l, i, open, onToggle, className = "" }: { l: Letter; i: number; 
             <p className="eyebrow text-amber">
               Answered <Sample />
             </p>
-            <p className="mt-3 text-[14px] leading-relaxed text-linen/90 sm:text-[15px]">{l.answer}</p>
-            <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-[12px] font-semibold">
+            <p className="mt-2 text-[14px] leading-relaxed text-linen/90 sm:mt-3 sm:text-[15px]">{l.answer}</p>
+            <div className="mt-auto flex items-center justify-between gap-2 pt-1 text-[12px] font-semibold sm:pt-3">
               <span className="display text-[1.05rem] italic text-linen/70">{site.ownersShort}</span>
               <span className="flex items-center gap-3">
                 {l.action ? (
@@ -103,12 +103,12 @@ function Card({ l, i, open, onToggle, className = "" }: { l: Letter; i: number; 
                       setDate(l.action!.date);
                       scrollToId("dates");
                     }}
-                    className="rounded-full bg-amber px-3 py-1.5 text-ink"
+                    className="min-h-11 rounded-full bg-amber px-4 py-1.5 text-ink"
                   >
                     {l.action.label} ↑
                   </button>
                 ) : null}
-                <button type="button" tabIndex={open ? 0 : -1} onClick={onToggle} className="text-linen/60 hover:text-linen">
+                <button type="button" tabIndex={open ? 0 : -1} onClick={onToggle} className="-mr-2 min-h-11 px-2 text-linen/60 hover:text-linen">
                   Back ↺
                 </button>
               </span>

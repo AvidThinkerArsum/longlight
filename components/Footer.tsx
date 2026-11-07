@@ -34,12 +34,12 @@ export function Footer() {
               <br />
               {site.address}, {site.town}, {site.state}
             </p>
-            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[14px] font-semibold">
-              <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="hover:text-amber">
+            <p className="mt-3 flex flex-wrap gap-x-5 text-[14px] font-semibold">
+              <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="inline-flex min-h-11 items-center hover:text-amber">
                 {site.phone}
               </a>
               {/* an invented venue: enquiries go to the form on this page, never to an inbox */}
-              <a href="#hold" className="hover:text-amber">
+              <a href="#hold" className="inline-flex min-h-11 items-center gap-1 hover:text-amber">
                 Send an enquiry <span aria-hidden>→</span>
               </a>
             </p>
@@ -51,13 +51,13 @@ export function Footer() {
           </div>
           <div className="text-[13px] leading-relaxed text-linen/60">
             <p className="eyebrow mb-3 text-[0.6rem] text-linen/45">Photographs, via Pexels</p>
-            <ul className="space-y-1">
+            <ul>
               {CREDITS.filter((c) => c.key !== "owners" || site.fictional || !site.showConceptBanner).map((c) => {
                 const p = site.photos[c.key];
                 return (
-                  <li key={c.key}>
+                  <li key={c.key} className="md:py-0.5">
                     {c.what}:{" "}
-                    <a href={`https://www.pexels.com/photo/${p.id}/`} target="_blank" rel="noreferrer" className="underline decoration-linen/25 underline-offset-2 hover:text-linen">
+                    <a href={`https://www.pexels.com/photo/${p.id}/`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline decoration-linen/25 md:min-h-0 underline-offset-2 hover:text-linen">
                       {p.by}
                     </a>
                   </li>

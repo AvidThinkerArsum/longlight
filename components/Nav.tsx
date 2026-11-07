@@ -72,7 +72,7 @@ export function Nav() {
       }`}
     >
       <nav className="mx-auto flex h-14 max-w-[1560px] items-center justify-between gap-4 px-5 sm:h-16 sm:px-10">
-        <a href="#top" onClick={go("top")} className="flex items-baseline gap-3 whitespace-nowrap">
+        <a href="#top" onClick={go("top")} className="flex items-baseline gap-3 whitespace-nowrap py-[9px]">
           <span className="display text-[1.7rem] leading-none sm:text-[1.95rem]">{site.name}</span>
           <span className="eyebrow hidden text-[0.58rem] opacity-70 lg:inline">
             {site.town}, {site.state}
@@ -94,7 +94,7 @@ export function Nav() {
             onClick={go("dates")}
             aria-hidden={!inHero}
             tabIndex={inHero ? 0 : -1}
-            className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12px] font-semibold backdrop-blur-md transition-opacity duration-200 [text-shadow:none] md:hidden ${
+            className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-1.5 text-[12px] font-semibold backdrop-blur-md transition-opacity duration-200 [text-shadow:none] md:hidden ${
               inHero ? "opacity-100" : "pointer-events-none opacity-0"
             } ${dark ? "border-linen/35 bg-ink/35 text-linen" : "border-ink/20 bg-linen/40 text-ink"}`}
           >
