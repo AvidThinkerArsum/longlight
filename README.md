@@ -32,6 +32,19 @@ calibration and the computed sky and cloud masks; click to read off points in ph
 `/?calibrate&photo=<url>` does the same for any photo. A photo with no sky: set
 `hero.hasSky` to `false` and the sky layers switch off.
 
+## First screen, enquiries and accessibility
+
+- The hero's headline, promise, from-price and **Check a date** button are plain
+  server-rendered text over a sky-and-lawn gradient, so they show before the photo or any
+  script. The photo is preloaded with high priority, with a 480px copy underneath.
+- Every call to action ends at the hold form (`components/Hold.tsx`): it validates names,
+  email and an optional phone, then shows "Thanks, Name. We'll reply within one business
+  day." **It sends nothing anywhere**: there is no fetch and no mailto. Wire it to a real
+  inbox or CRM when the venue is real.
+- Animated headings keep each word in the DOM once, so screen readers read them once.
+  Reduced motion gets a still hero, no word rise and no smooth scrolling.
+- Phones (375 px): no sideways scroll, 44 px tap targets, and a fixed Call / Check a date bar.
+
 ## How the hero works
 
 - **Stage** (`components/stage/Stage.tsx`): one box the photo's own size; every overlay is

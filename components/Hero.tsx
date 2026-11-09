@@ -146,7 +146,7 @@ function TourLink() {
         setTour(true);
         scrollToId("hold");
       }}
-      className="inline-flex min-h-11 items-center gap-1.5 text-[14px] font-bold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-linen/75 px-5 text-[14px] font-bold text-ink backdrop-blur-sm transition hover:bg-linen"
     >
       Book an evening tour <span aria-hidden>→</span>
     </a>

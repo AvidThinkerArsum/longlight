@@ -51,7 +51,7 @@ function firstName(names: string) {
 
 type Sent = { names: string; email: string; phone: string; date: string; guests: number; tour: boolean; tourDay: string; note: string; referrer: string };
 
-const field = "w-full rounded-xl border border-ink/15 bg-paper px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink/35 focus:border-ink/60 focus:outline-none";
+const field = "w-full rounded-xl border border-ink/15 bg-paper px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink/45 focus:border-ink/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-2/80 focus-visible:ring-offset-1 focus-visible:ring-offset-paper";
 const bad = "border-[#a3463d] focus:border-[#a3463d]";
 const label = "mb-1.5 block text-[12px] font-bold uppercase tracking-[0.12em] text-ink/55";
 

@@ -58,7 +58,7 @@ function Panel({ i, width, shown = true, eager = false }: { i: number; width?: n
             if (el?.complete && el.naturalWidth && !loaded) setLoaded(true);
           }}
           onLoad={() => setLoaded(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 motion-reduce:transition-none ${loaded ? "opacity-100" : "opacity-0"}`}
         />
         <div className={`absolute left-4 top-4 flex items-center gap-2 rounded-full bg-linen/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-ink backdrop-blur ${words(shown)}`}>
           <span className="tabular-nums">0{i + 1}</span> {s.when}
