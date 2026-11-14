@@ -68,7 +68,7 @@ function Card({ l, i, open, onToggle, className = "" }: { l: Letter; i: number; 
             className="group absolute inset-0 flex flex-col rounded-[20px] border border-ink/10 bg-paper p-5 text-left shadow-[0_18px_40px_-28px_rgba(30,35,64,0.45)] transition hover:-translate-y-1 hover:shadow-[0_26px_50px_-28px_rgba(30,35,64,0.55)]"
           >
             <div className="flex items-start justify-between gap-3">
-              <span className="text-[11px] font-semibold text-ink/45">To: {site.email}</span>
+              <span className="text-[11px] font-semibold text-ink/45">To: {site.name}, via the hold form</span>
               {/* a postmark */}
               <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-dashed border-rose/60 text-[8px] font-bold uppercase leading-tight tracking-wider text-rose/80">
                 re:
