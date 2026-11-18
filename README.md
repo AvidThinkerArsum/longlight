@@ -10,6 +10,22 @@ npm run dev        # http://localhost:3000
 npm run build      # static export to out/
 ```
 
+## About this demo
+
+Longlight is invented. It shows how one photograph, a real sunset calculation and a
+seven-day date hold can turn a wedding venue's page into something a couple can play with.
+It is a Next.js static export (`output: "export"`), built with Tailwind and Framer Motion, and it
+deploys to GitHub Pages on every push to `main`.
+
+No email address appears on the page: the letters and every call to action lead to the hold
+form, so the demo never shows a fake inbox. `email` in `lib/site.ts` is kept for a real client.
+
+To see the page as it was before the December upgrade:
+
+```bash
+git checkout pre-upgrade
+```
+
 ## Making it someone else's
 
 Everything a client changes is in `lib/site.ts`:
