@@ -17,9 +17,19 @@ const instrument = Instrument_Serif({
 
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
 
+const TITLE = `${site.name} · A barn for weddings in ${site.town}, ${site.state}`;
+const DESCRIPTION = `${site.kind} in ${site.town}, ${site.state}, one wedding a day. See which weekends are still free and what your day would cost, hold a date free for seven days, and watch the light fall from ${START} to the sparklers.`;
+
 export const metadata: Metadata = {
-  title: `${site.name} · A barn for weddings in ${site.town}, ${site.state}`,
-  description: `${site.kind} in ${site.town}, ${site.state}, one wedding a day. See which weekends are still free and what your day would cost, hold a date free for seven days, and watch the light fall from ${START} to the sparklers.`,
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    type: "website",
+    images: [{ url: site.photos.hero.preview, alt: site.photos.hero.alt }],
+  },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [site.photos.hero.preview] },
 };
 
 export const viewport: Viewport = {
